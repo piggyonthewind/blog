@@ -1,0 +1,23 @@
+copy:
+    - theme/flying-pig/assets
+    - theme/flying-pig/favicon.png
+
+i18n:
+    en:
+        archive: "Archive"
+        tag: "Tags"
+        rss: "RSS"
+        articles: "Articles"
+        updated: "Updated"
+        prev_page: "Newer"
+        next_page: "Older"
+        prev_reading: "Previous"
+        next_reading: "Next"
+        top: "Top"
+        search: "Search"
+        since_year: "years ago"
+        since_month: "months ago"
+        since_day: "days ago"
+        since_hour: "hours ago"
+        since_minute: "minutes ago"
+        since_second: "just now"

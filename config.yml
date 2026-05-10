@@ -1,0 +1,23 @@
+site:
+    title: Flying Pig Atelier
+    subtitle: Where ink meets the impossible
+    limit: 10
+    theme: theme/flying-pig
+    lang: en
+    url: https://yourusername.github.io
+    link: "{year}/{month}/{title}.html"
+
+authors:
+    default:
+        name: The Scrivener
+        intro: A seeker of enchanted glyphs and winged impossibilities.
+        avatar: assets/avatar.png
+
+build:
+    output: public
+    port: 8000
+    copy:
+        - source/posts
+        - theme/flying-pig/assets
+    publish: |
+        cd public && git add -A && git commit -m "publish" && git push origin gh-pages

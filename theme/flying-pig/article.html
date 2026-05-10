@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{.Title}}">
+    <meta name="author" content="{{.Author.Name}}">
+    <meta name="keywords" content="{{range .Tags}}{{.}}, {{end}}">
+    <title>{{.Title}} — {{.Site.Title}}</title>
+    <link rel="stylesheet" href="{{.Site.Root}}/assets/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Flying Pig: mix-blend-mode:multiply makes the white background dissolve into parchment -->
+    <img class="sigil" src="{{.Site.Root}}/assets/pig.png" alt="Flying Pig on a magic broom">
+
+    <!-- Header -->
+    <header class="site-header">
+        <a class="site-title" href="{{.Site.Root}}/index.html">{{.Site.Title}}</a>
+        <p class="site-subtitle">{{.Site.Subtitle}}</p>
+    </header>
+
+    <nav>
+        <a href="{{.Site.Root}}/index.html">Home</a>
+        <a href="{{.Site.Root}}/archive.html">Archive</a>
+        <a href="{{.Site.Root}}/tag.html">Tags</a>
+    </nav>
+
+    <div class="ornament">✦ ✦ ✦</div>
+
+    <!-- Article -->
+    <article class="article-page">
+        <h1 class="article-title">{{.Title}}</h1>
+
+        <div class="article-meta">
+            <span>{{.Date}}</span>
+            {{if .Author.Name}}<span>{{.Author.Name}}</span>{{end}}
+            {{range .Tags}}
+            <a class="tag" href="{{$.Site.Root}}/tag/{{.}}/index.html">{{.}}</a>
+            {{end}}
+        </div>
+
+        <section class="article-content">
+            {{.Content}}
+        </section>
+
+        <!-- Author Bio -->
+        {{if .Author.Name}}
+        <aside class="author-bio">
+            {{if .Author.Avatar}}
+            <div class="avatar" style="background-image: url({{.Author.Avatar}});"></div>
+            {{end}}
+            <div>
+                <a class="author-name" href="{{.Site.Root}}/about.{{.Author.Id}}.html">{{.Author.Name}}</a>
+                <p class="author-intro">{{.Author.Intro}}</p>
+            </div>
+        </aside>
+        {{end}}
+
+        <!-- Prev / Next -->
+        {{if or .Prev .Next}}
+        <nav class="article-nav">
+            {{if .Prev}}
+            <a href="{{.Site.Root}}/{{.Prev.Link}}">&#8592; {{.Prev.Title}}</a>
+            {{end}}
+            {{if .Next}}
+            <a href="{{.Site.Root}}/{{.Next.Link}}">{{.Next.Title}} &#8594;</a>
+            {{end}}
+        </nav>
+        {{end}}
+    </article>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        &copy; {{.Site.Title}} &nbsp;·&nbsp; Drawn in ink &amp; wonder
+    </footer>
+
+</div>
+
+</body>
+</html>

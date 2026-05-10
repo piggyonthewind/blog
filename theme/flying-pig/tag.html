@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{.Site.Subtitle}}">
+    <title>Tags — {{.Site.Title}}</title>
+    <link rel="stylesheet" href="{{.Site.Root}}/assets/style.css">
+    <style>
+        .tag-cloud { display:flex; flex-wrap:wrap; gap:.75rem; padding:2rem 0; justify-content:center; }
+        .tag-cloud a { font-family:'Cinzel',serif; font-size:.8rem; letter-spacing:.08em;
+            padding:.4rem 1rem; border:1px solid var(--border); border-radius:2px;
+            color:var(--sepia); text-decoration:none; background:rgba(255,255,255,.4);
+            transition:background .2s,color .2s; }
+        .tag-cloud a:hover { background:var(--indigo); color:var(--parchment); border-color:var(--indigo); }
+        .tag-count { color:var(--gold); font-size:.72rem; margin-left:.3rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <img class="sigil" src="{{.Site.Root}}/assets/pig.png" alt="Flying Pig on a magic broom">
+
+    <header class="site-header">
+        <a class="site-title" href="{{.Site.Root}}/index.html">{{.Site.Title}}</a>
+        <p class="site-subtitle">{{.Site.Subtitle}}</p>
+    </header>
+
+    <nav>
+        <a href="{{.Site.Root}}/index.html">Home</a>
+        <a href="{{.Site.Root}}/archive.html">Archive</a>
+        <a href="{{.Site.Root}}/tag.html">Tags</a>
+    </nav>
+
+    <div class="ornament">✦ ✦ ✦</div>
+
+    <main style="padding:1rem 0 3rem;">
+        <h2 style="font-family:'Cinzel',serif; color:var(--indigo); font-size:1.1rem; letter-spacing:.1em; text-align:center; margin-bottom:1rem; text-transform:uppercase;">Tags — {{.Total}} {{i18n "articles"}}</h2>
+        <div class="tag-cloud">
+            {{range .Tag}}
+            <a href="{{$.Site.Root}}/tag/{{.Name}}/index.html">
+                {{.Name}}<span class="tag-count">({{.Count}})</span>
+            </a>
+            {{end}}
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        &copy; {{.Site.Title}} &nbsp;·&nbsp; Drawn in ink &amp; wonder
+    </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{.Site.Subtitle}}">
+    <title>Archive — {{.Site.Title}}</title>
+    <link rel="stylesheet" href="{{.Site.Root}}/assets/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <img class="sigil" src="{{.Site.Root}}/assets/pig.png" alt="Flying Pig on a magic broom">
+
+    <header class="site-header">
+        <a class="site-title" href="{{.Site.Root}}/index.html">{{.Site.Title}}</a>
+        <p class="site-subtitle">{{.Site.Subtitle}}</p>
+    </header>
+
+    <nav>
+        <a href="{{.Site.Root}}/index.html">Home</a>
+        <a href="{{.Site.Root}}/archive.html">Archive</a>
+        <a href="{{.Site.Root}}/tag.html">Tags</a>
+    </nav>
+
+    <div class="ornament">✦ ✦ ✦</div>
+
+    <main class="article-list">
+        <h2 style="font-family:'Cinzel',serif; color:var(--indigo); font-size:1.1rem; letter-spacing:.1em; text-align:center; margin-bottom:2rem; text-transform:uppercase;">Archive — {{.Total}} {{i18n "articles"}}</h2>
+        {{range .Articles}}
+        <article class="article-card">
+            <h2 class="article-title">
+                <a href="{{$.Site.Root}}/{{.Link}}">{{.Title}}</a>
+            </h2>
+            <div class="article-meta">
+                <span>{{if .Update}}{{.Update}}{{else}}{{.Date}}{{end}}</span>
+                {{if .Author.Name}}<span>{{.Author.Name}}</span>{{end}}
+                {{range .Tags}}<a class="tag" href="{{$.Site.Root}}/tag/{{.}}/index.html">{{.}}</a>{{end}}
+            </div>
+        </article>
+        {{end}}
+    </main>
+
+    <footer class="site-footer">
+        &copy; {{.Site.Title}} &nbsp;·&nbsp; Drawn in ink &amp; wonder
+    </footer>
+
+</div>
+</body>
+</html>
