@@ -4,7 +4,8 @@ site:
     limit: 10
     theme: theme/flying-pig
     lang: en
-    url: https://yourusername.github.io
+    url: https://piggyonthewind.github.io/blog
+    root: /blog
     link: "{year}/{month}/{title}.html"
 
 authors:
